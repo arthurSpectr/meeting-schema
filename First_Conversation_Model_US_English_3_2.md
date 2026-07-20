@@ -1,4 +1,4 @@
-# First Conversation Model — U.S. English Edition 3.2
+# First Conversation Model 3.2
 
 > **Goal:** not to make someone like you, but to honestly find out whether mutual interest can develop.
 >
@@ -69,7 +69,7 @@ Goal:
 
 Direct usually beats clever.
 
-openings examples:
+Opening examples:
 
 • "Hey, I saw you over here and
    wanted to come say hi. I'm Artur."
