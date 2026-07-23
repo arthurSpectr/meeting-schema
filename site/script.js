@@ -108,12 +108,58 @@
 
   function renderQuick() {
     const copy = currentCopy();
-    elements.quick.innerHTML = renderEmptyState(copy.empty.quick);
+    if (!copy.quick.length) {
+      elements.quick.innerHTML = renderEmptyState(copy.empty.quick);
+      return;
+    }
+
+    elements.quick.innerHTML = copy.quick
+      .map((card) => {
+        const accentClass = card.accent ? ` quick-card--${card.accent}` : "";
+        return `
+          <article class="quick-card${accentClass}">
+            <h2>${escapeHtml(card.title)}</h2>
+            <p>${escapeHtml(card.body)}</p>
+            ${renderList(card.items)}
+          </article>
+        `;
+      })
+      .join("");
   }
 
   function renderFlow() {
     const copy = currentCopy();
-    elements.flow.innerHTML = renderEmptyState(copy.empty.flow);
+    if (!copy.flow.length) {
+      elements.flow.innerHTML = renderEmptyState(copy.empty.flow);
+      return;
+    }
+
+    elements.flow.innerHTML = copy.flow
+      .map((stage, index) => {
+        const isOpen = index === 0 ? " open" : "";
+        return `
+          <details class="flow-stage"${isOpen}>
+            <summary>
+              <span class="flow-stage__number">${escapeHtml(stage.stage)}</span>
+              <span class="flow-stage__title">${escapeHtml(stage.title)}</span>
+            </summary>
+            <div class="flow-stage__body">
+              <div class="flow-stage__goal">
+                <span>${escapeHtml(stage.goal)}</span>
+              </div>
+              <div class="flow-stage__columns">
+                ${renderNamedList(copy.labels.do, stage.do, "do")}
+                ${renderNamedList(copy.labels.avoid, stage.avoid, "avoid")}
+              </div>
+              <div class="flow-stage__example">
+                <span>${escapeHtml(copy.labels.example)}</span>
+                <p>${escapeHtml(stage.example)}</p>
+              </div>
+            </div>
+          </details>
+        `;
+      })
+      .join("");
   }
 
   function renderExampleFilters() {
@@ -152,6 +198,27 @@
         <div class="empty-state__marker" aria-hidden="true"></div>
         <p>${escapeHtml(text)}</p>
       </div>
+    `;
+  }
+
+  function renderList(items) {
+    if (!items || !items.length) {
+      return "";
+    }
+
+    return `
+      <ul>
+        ${items.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}
+      </ul>
+    `;
+  }
+
+  function renderNamedList(title, items, type) {
+    return `
+      <section class="mini-list mini-list--${type}">
+        <h3>${escapeHtml(title)}</h3>
+        ${renderList(items)}
+      </section>
     `;
   }
 
