@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>First Conversation Model</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="content.js" defer></script>
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar__inner">
+        <div class="brand" aria-live="polite">
+          <span class="brand__title" data-bind="appTitle">Модель первого знакомства</span>
+          <span class="brand__principle" data-bind="principle">живость &gt; техника</span>
+        </div>
+
+        <div class="language-switch" role="group" aria-label="Language">
+          <button class="language-switch__button is-active" type="button" data-lang="ru">RU</button>
+          <button class="language-switch__button" type="button" data-lang="en">EN</button>
+        </div>
+      </div>
+
+      <nav class="tabs" aria-label="Main sections">
+        <button class="tabs__button is-active" type="button" data-tab="quick">Быстро</button>
+        <button class="tabs__button" type="button" data-tab="flow">Карта</button>
+        <button class="tabs__button" type="button" data-tab="examples">Примеры</button>
+        <button class="tabs__button" type="button" data-tab="recovery">Recovery</button>
+      </nav>
+    </header>
+
+    <main class="app-shell">
+      <section class="view is-active" id="view-quick" data-view="quick" aria-labelledby="quick-title">
+        <div class="section-heading">
+          <p class="section-heading__eyebrow" data-bind="quickEyebrow">Перед выходом</p>
+          <h1 id="quick-title" data-bind="quickTitle">Быстрое повторение</h1>
+          <p data-bind="quickIntro">Короткий режим для восстановления главных правил без длинного текста.</p>
+        </div>
+        <div class="content-grid" data-render="quick"></div>
+      </section>
+
+      <section class="view" id="view-flow" data-view="flow" aria-labelledby="flow-title" hidden>
+        <div class="section-heading">
+          <p class="section-heading__eyebrow" data-bind="flowEyebrow">Структура</p>
+          <h1 id="flow-title" data-bind="flowTitle">Карта разговора</h1>
+          <p data-bind="flowIntro">Этапы раскрываются по одному, чтобы держать фокус на текущем шаге.</p>
+        </div>
+        <div class="flow-list" data-render="flow"></div>
+      </section>
+
+      <section class="view" id="view-examples" data-view="examples" aria-labelledby="examples-title" hidden>
+        <div class="section-heading">
+          <p class="section-heading__eyebrow" data-bind="examplesEyebrow">Практика</p>
+          <h1 id="examples-title" data-bind="examplesTitle">Примеры</h1>
+          <p data-bind="examplesIntro">Реплики и мини-сценарии будут скрыты в раскрывающихся блоках.</p>
+        </div>
+        <div class="filter-row" data-render="exampleFilters"></div>
+        <div class="example-list" data-render="examples"></div>
+      </section>
+
+      <section class="view" id="view-recovery" data-view="recovery" aria-labelledby="recovery-title" hidden>
+        <div class="section-heading">
+          <p class="section-heading__eyebrow" data-bind="recoveryEyebrow">Если сбился</p>
+          <h1 id="recovery-title" data-bind="recoveryTitle">Recovery</h1>
+          <p data-bind="recoveryIntro">Быстрые действия, когда разговор стал неловким, сухим или механическим.</p>
+        </div>
+        <div class="recovery-list" data-render="recovery"></div>
+      </section>
+    </main>
+  </body>
+</html>
