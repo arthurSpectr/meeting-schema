@@ -29,13 +29,14 @@
 
     elements.tabButtons.forEach((button) => {
       button.addEventListener("click", () => setTab(button.dataset.tab));
+      button.addEventListener("keydown", handleTabKeydown);
     });
 
     render();
   }
 
   function getInitialLanguage() {
-    const savedLanguage = localStorage.getItem(storageKey);
+    const savedLanguage = readStorage(storageKey);
     if (savedLanguage && content.languages[savedLanguage]) {
       return savedLanguage;
     }
@@ -47,13 +48,45 @@
       return;
     }
     state.language = language;
-    localStorage.setItem(storageKey, language);
+    writeStorage(storageKey, language);
     render();
   }
 
   function setTab(tab) {
     state.tab = tab;
     renderTabs();
+  }
+
+  function handleTabKeydown(event) {
+    const keys = ["ArrowLeft", "ArrowRight", "Home", "End"];
+    if (!keys.includes(event.key)) {
+      return;
+    }
+
+    event.preventDefault();
+
+    const currentIndex = elements.tabButtons.findIndex((button) => button.dataset.tab === state.tab);
+    let nextIndex = currentIndex;
+
+    if (event.key === "ArrowRight") {
+      nextIndex = (currentIndex + 1) % elements.tabButtons.length;
+    }
+
+    if (event.key === "ArrowLeft") {
+      nextIndex = (currentIndex - 1 + elements.tabButtons.length) % elements.tabButtons.length;
+    }
+
+    if (event.key === "Home") {
+      nextIndex = 0;
+    }
+
+    if (event.key === "End") {
+      nextIndex = elements.tabButtons.length - 1;
+    }
+
+    const nextButton = elements.tabButtons[nextIndex];
+    setTab(nextButton.dataset.tab);
+    nextButton.focus();
   }
 
   function render() {
@@ -97,6 +130,7 @@
       const isActive = button.dataset.tab === state.tab;
       button.classList.toggle("is-active", isActive);
       button.setAttribute("aria-selected", String(isActive));
+      button.setAttribute("tabindex", isActive ? "0" : "-1");
     });
 
     elements.views.forEach((view) => {
@@ -312,5 +346,21 @@
       .replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;")
       .replace(/'/g, "&#039;");
+  }
+
+  function readStorage(key) {
+    try {
+      return window.localStorage.getItem(key);
+    } catch (_error) {
+      return null;
+    }
+  }
+
+  function writeStorage(key, value) {
+    try {
+      window.localStorage.setItem(key, value);
+    } catch (_error) {
+      // Preference persistence is optional; the viewer should still work.
+    }
   }
 })();

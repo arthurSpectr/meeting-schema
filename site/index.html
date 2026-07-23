@@ -22,16 +22,16 @@
         </div>
       </div>
 
-      <nav class="tabs" aria-label="Main sections">
-        <button class="tabs__button is-active" type="button" data-tab="quick">Быстро</button>
-        <button class="tabs__button" type="button" data-tab="flow">Карта</button>
-        <button class="tabs__button" type="button" data-tab="examples">Примеры</button>
-        <button class="tabs__button" type="button" data-tab="recovery">Recovery</button>
+      <nav class="tabs" role="tablist" aria-label="Main sections">
+        <button class="tabs__button is-active" id="tab-quick" role="tab" type="button" data-tab="quick" aria-controls="view-quick">Быстро</button>
+        <button class="tabs__button" id="tab-flow" role="tab" type="button" data-tab="flow" aria-controls="view-flow">Карта</button>
+        <button class="tabs__button" id="tab-examples" role="tab" type="button" data-tab="examples" aria-controls="view-examples">Примеры</button>
+        <button class="tabs__button" id="tab-recovery" role="tab" type="button" data-tab="recovery" aria-controls="view-recovery">Recovery</button>
       </nav>
     </header>
 
     <main class="app-shell">
-      <section class="view is-active" id="view-quick" data-view="quick" aria-labelledby="quick-title">
+      <section class="view is-active" id="view-quick" role="tabpanel" data-view="quick" aria-labelledby="tab-quick">
         <div class="section-heading">
           <p class="section-heading__eyebrow" data-bind="quickEyebrow">Перед выходом</p>
           <h1 id="quick-title" data-bind="quickTitle">Быстрое повторение</h1>
@@ -40,7 +40,7 @@
         <div class="content-grid" data-render="quick"></div>
       </section>
 
-      <section class="view" id="view-flow" data-view="flow" aria-labelledby="flow-title" hidden>
+      <section class="view" id="view-flow" role="tabpanel" data-view="flow" aria-labelledby="tab-flow" hidden>
         <div class="section-heading">
           <p class="section-heading__eyebrow" data-bind="flowEyebrow">Структура</p>
           <h1 id="flow-title" data-bind="flowTitle">Карта разговора</h1>
@@ -49,7 +49,7 @@
         <div class="flow-list" data-render="flow"></div>
       </section>
 
-      <section class="view" id="view-examples" data-view="examples" aria-labelledby="examples-title" hidden>
+      <section class="view" id="view-examples" role="tabpanel" data-view="examples" aria-labelledby="tab-examples" hidden>
         <div class="section-heading">
           <p class="section-heading__eyebrow" data-bind="examplesEyebrow">Практика</p>
           <h1 id="examples-title" data-bind="examplesTitle">Примеры</h1>
@@ -59,7 +59,7 @@
         <div class="example-list" data-render="examples"></div>
       </section>
 
-      <section class="view" id="view-recovery" data-view="recovery" aria-labelledby="recovery-title" hidden>
+      <section class="view" id="view-recovery" role="tabpanel" data-view="recovery" aria-labelledby="tab-recovery" hidden>
         <div class="section-heading">
           <p class="section-heading__eyebrow" data-bind="recoveryEyebrow">Если сбился</p>
           <h1 id="recovery-title" data-bind="recoveryTitle">Recovery</h1>
