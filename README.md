@@ -10,6 +10,21 @@ Open:
 
 The viewer is static and does not require a build step.
 
+## Deploy
+
+Recommended hosting:
+
+Cloudflare Pages with GitHub auto-deploy.
+
+Use:
+
+```text
+Build command: exit 0
+Build output directory: site
+```
+
+See [DEPLOYMENT.md](DEPLOYMENT.md) for the full setup flow.
+
 ## What It Includes
 
 - RU / EN language switch
