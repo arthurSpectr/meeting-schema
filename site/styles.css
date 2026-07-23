@@ -198,7 +198,8 @@ h1 {
 }
 
 .quick-card,
-.flow-stage {
+.flow-stage,
+.example-card {
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--surface);
@@ -296,7 +297,8 @@ h1 {
   list-style: none;
 }
 
-.flow-stage summary::-webkit-details-marker {
+.flow-stage summary::-webkit-details-marker,
+.example-card summary::-webkit-details-marker {
   display: none;
 }
 
@@ -390,6 +392,108 @@ h1 {
 
 .flow-stage__example p {
   margin: 0;
+}
+
+.example-card {
+  overflow: hidden;
+}
+
+.example-card summary {
+  position: relative;
+  display: grid;
+  gap: 8px;
+  padding: 16px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.example-card summary::after {
+  content: "+";
+  position: absolute;
+  right: 16px;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--accent);
+  text-align: center;
+  line-height: 25px;
+}
+
+.example-card[open] summary::after {
+  content: "-";
+}
+
+.example-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-right: 36px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 760;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.example-card__title {
+  padding-right: 36px;
+  font-size: 18px;
+  font-weight: 760;
+  line-height: 1.2;
+}
+
+.risk-label {
+  display: inline-flex;
+  align-items: center;
+  min-height: 22px;
+  padding: 0 8px;
+  border-radius: 999px;
+  color: var(--accent-strong);
+  background: rgba(23, 111, 99, 0.1);
+  text-transform: none;
+}
+
+.risk-label--medium {
+  color: #78410f;
+  background: rgba(168, 91, 22, 0.13);
+}
+
+.risk-label--high {
+  color: #7f2424;
+  background: rgba(157, 48, 48, 0.13);
+}
+
+.example-card__body {
+  display: grid;
+  gap: 10px;
+  padding: 0 16px 16px;
+}
+
+.definition {
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: #f9fbfb;
+}
+
+.definition h3 {
+  margin: 0 0 6px;
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.definition p {
+  margin: 0;
+}
+
+.definition--line {
+  border-color: rgba(23, 111, 99, 0.24);
+  background: rgba(23, 111, 99, 0.08);
+  color: var(--accent-strong);
+  font-weight: 690;
 }
 
 .filter-row {

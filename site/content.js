@@ -42,7 +42,16 @@ window.MODEL_CONTENT = {
       labels: {
         do: "Делать",
         avoid: "Избегать",
-        example: "Пример"
+        example: "Пример",
+        when: "Когда использовать",
+        why: "Почему работает",
+        line: "Реплика",
+        category: "Категория"
+      },
+      risks: {
+        low: "низкий риск",
+        medium: "средний риск",
+        high: "высокий риск"
       },
       quick: [
         {
@@ -165,7 +174,88 @@ window.MODEL_CONTENT = {
           example: "«Я сейчас на секунду завис.» Улыбнулся и продолжил проще."
         }
       ],
-      examples: [],
+      examples: [
+        {
+          id: "direct-opening",
+          category: "opening",
+          risk: "low",
+          title: "Прямое открытие",
+          when: "Подходит почти в любой нормальной обстановке, где она не занята и не выглядит закрытой.",
+          avoid: "Не использовать, если она явно спешит, в наушниках, в разговоре или ищет выход из ситуации.",
+          line: "Привет, увидел тебя и захотел подойти познакомиться. Я Артур.",
+          why: "Фраза не пытается быть гениальной. Она открывает дверь и сразу показывает нормальность."
+        },
+        {
+          id: "context-opening",
+          category: "opening",
+          risk: "low",
+          title: "Контекстное открытие",
+          when: "Когда вокруг есть очевидная ситуация: музыка, очередь, место, группа друзей, событие.",
+          avoid: "Не растягивать в длинную заготовку и не превращать в выступление.",
+          line: "Это место всегда такое громкое или я просто выбрал правильный вечер?",
+          why: "Ты начинаешь с общего контекста, а не с давления на неё лично."
+        },
+        {
+          id: "new-york-interpretation",
+          category: "teasing",
+          risk: "medium",
+          title: "Мягкая интерпретация",
+          when: "Когда уже есть факт или наблюдение, на которое можно опереться.",
+          avoid: "Не начинать с прямого комплимента про привлекательность. Это легко звучит как пикап-фраза.",
+          line: "У тебя вид человека, который уже оценил это место и пока не вынес окончательный вердикт.",
+          why: "Это про ситуацию и энергию, а не про оценку внешности. Ей легко согласиться, возразить или рассказать историю."
+        },
+        {
+          id: "soft-follow-up",
+          category: "followUp",
+          risk: "low",
+          title: "Follow-up без разбора личности",
+          when: "Когда она дала факт: переезд, работа, выбор, история, случайность.",
+          avoid: "Не уходить слишком быстро в «почему ты так решила?», если тепла ещё мало.",
+          line: "Подожди, ты сказала «в последний момент» — что тебя тогда всё-таки подтолкнуло ехать сейчас, а не отложить?",
+          why: "Вопрос идёт глубже, но остаётся про ситуацию и поворот, а не про анализ её личности."
+        },
+        {
+          id: "nurse-tease",
+          category: "teasing",
+          risk: "medium",
+          title: "Подкол с теплом",
+          when: "Когда тон уже лёгкий и она отвечает не сухо.",
+          avoid: "Не продолжать подкол, если она оправдывается всерьёз или напряглась.",
+          line: "По тебе не скажешь, что ты каждый день заставляешь людей бояться маленькой иголки.",
+          why: "Мишень безопасная: ситуация и стереотип профессии. После этого нужен интерес, а не ещё один укол."
+        },
+        {
+          id: "transition-contact",
+          category: "transition",
+          risk: "low",
+          title: "Переход к контакту",
+          when: "Когда есть взаимность: она задаёт вопросы, развивает темы, смеётся естественно или возвращается к твоим словам.",
+          avoid: "Не просить как одолжение и не давить после неопределённого ответа.",
+          line: "Мне нравится с тобой говорить. Давай обменяемся контактами и продолжим позже.",
+          why: "Переход связан с живым фактом разговора, а не звучит как отдельная просьба."
+        },
+        {
+          id: "awkward-pause",
+          category: "recovery",
+          risk: "low",
+          title: "Неловкая пауза",
+          when: "Когда ты потерял мысль или разговор на секунду провис.",
+          avoid: "Не заполнять паузу длинным объяснением и не извиняться слишком много.",
+          line: "Я сейчас на секунду завис.",
+          why: "Ты называешь момент коротко и возвращаешь нормальность вместо попытки спасти образ."
+        },
+        {
+          id: "step-back",
+          category: "nonverbal",
+          risk: "low",
+          title: "Шаг назад",
+          when: "Когда она отворачивает корпус, смотрит по сторонам, отвечает сухо или ищет друзей.",
+          avoid: "Не подходить ближе, чтобы «удержать» внимание.",
+          line: "Сделай физически полшага назад или спокойно заверши разговор.",
+          why: "Пространство показывает, что рядом с тобой можно не продолжать. Это снижает давление сильнее любых слов."
+        }
+      ],
       recovery: []
     },
     en: {
@@ -209,7 +299,16 @@ window.MODEL_CONTENT = {
       labels: {
         do: "Do",
         avoid: "Avoid",
-        example: "Example"
+        example: "Example",
+        when: "When to use",
+        why: "Why it works",
+        line: "Line",
+        category: "Category"
+      },
+      risks: {
+        low: "low risk",
+        medium: "medium risk",
+        high: "high risk"
       },
       quick: [
         {
@@ -332,7 +431,88 @@ window.MODEL_CONTENT = {
           example: "\"I blanked for a second.\" Smile and continue more simply."
         }
       ],
-      examples: [],
+      examples: [
+        {
+          id: "direct-opening",
+          category: "opening",
+          risk: "low",
+          title: "Direct opening",
+          when: "Use it in most normal settings when she is not busy and does not look closed off.",
+          avoid: "Do not use it if she is clearly rushing, wearing headphones, in another conversation, or trying to leave.",
+          line: "Hey, I saw you over here and wanted to come say hi. I'm Artur.",
+          why: "It does not try to be brilliant. It opens the door and shows normalness quickly."
+        },
+        {
+          id: "context-opening",
+          category: "opening",
+          risk: "low",
+          title: "Context opening",
+          when: "Use it when the room gives you something obvious: music, a line, the venue, a friend group, or an event.",
+          avoid: "Do not stretch it into a long rehearsed bit or a performance.",
+          line: "Is this place always this loud, or did I pick the right night?",
+          why: "You start from shared context instead of putting pressure on her personally."
+        },
+        {
+          id: "new-york-interpretation",
+          category: "teasing",
+          risk: "medium",
+          title: "Light interpretation",
+          when: "Use it when there is already a fact or observation to build on.",
+          avoid: "Do not lead with a direct attractiveness compliment. It can easily sound like a pickup line.",
+          line: "You look like someone who has already assessed this room and has not delivered the final verdict.",
+          why: "It is about the situation and her energy, not a direct rating of her appearance. She can agree, disagree, or tell a story."
+        },
+        {
+          id: "soft-follow-up",
+          category: "followUp",
+          risk: "low",
+          title: "Follow-up without personality analysis",
+          when: "Use it when she gives a fact: a move, job, choice, story, or accident.",
+          avoid: "Do not rush into \"why did you decide that?\" if there is not enough warmth yet.",
+          line: "Wait, you said \"at the last minute\". What pushed you to go then instead of postponing it?",
+          why: "The question goes deeper, but it stays about the situation and the turn in the story, not an analysis of her personality."
+        },
+        {
+          id: "nurse-tease",
+          category: "teasing",
+          risk: "medium",
+          title: "Teasing with warmth",
+          when: "Use it when the tone is already light and she is not answering dryly.",
+          avoid: "Do not keep teasing if she seriously defends herself or gets tense.",
+          line: "You seem way too nice to spend all day making people afraid of tiny needles.",
+          why: "The target is safe: the situation and a job stereotype. After that, add interest instead of another jab."
+        },
+        {
+          id: "transition-contact",
+          category: "transition",
+          risk: "low",
+          title: "Transition to contact",
+          when: "Use it when there is mutual engagement: she asks questions, develops topics, laughs naturally, or returns to your words.",
+          avoid: "Do not ask like you need a favor, and do not push after an unclear response.",
+          line: "I like talking to you. Let's exchange contacts and continue this later.",
+          why: "The transition is tied to the live conversation instead of sounding like a separate request."
+        },
+        {
+          id: "awkward-pause",
+          category: "recovery",
+          risk: "low",
+          title: "Awkward pause",
+          when: "Use it when you lose your thought or the conversation hangs for a second.",
+          avoid: "Do not fill the pause with a long explanation or over-apologize.",
+          line: "I blanked for a second.",
+          why: "You name the moment briefly and restore normalness instead of trying to save your image."
+        },
+        {
+          id: "step-back",
+          category: "nonverbal",
+          risk: "low",
+          title: "Step back",
+          when: "Use it when she turns her body away, scans the room, gives dry answers, or looks for her friends.",
+          avoid: "Do not move closer to \"hold\" her attention.",
+          line: "Physically take half a step back or end the conversation calmly.",
+          why: "Space shows that she can choose not to continue. That lowers pressure more than any line."
+        }
+      ],
       recovery: []
     }
   }

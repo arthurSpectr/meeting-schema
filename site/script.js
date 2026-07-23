@@ -184,7 +184,38 @@
 
   function renderExamples() {
     const copy = currentCopy();
-    elements.examples.innerHTML = renderEmptyState(copy.empty.examples);
+    const examples =
+      state.exampleFilter === "all"
+        ? copy.examples
+        : copy.examples.filter((example) => example.category === state.exampleFilter);
+
+    if (!examples.length) {
+      elements.examples.innerHTML = renderEmptyState(copy.empty.examples);
+      return;
+    }
+
+    elements.examples.innerHTML = examples
+      .map((example, index) => {
+        const isOpen = index === 0 ? " open" : "";
+        return `
+          <details class="example-card"${isOpen}>
+            <summary>
+              <span class="example-card__meta">
+                <span>${escapeHtml(copy.filters[example.category])}</span>
+                <span class="risk-label risk-label--${escapeHtml(example.risk)}">${escapeHtml(copy.risks[example.risk])}</span>
+              </span>
+              <span class="example-card__title">${escapeHtml(example.title)}</span>
+            </summary>
+            <div class="example-card__body">
+              ${renderDefinition(copy.labels.when, example.when)}
+              ${renderDefinition(copy.labels.avoid, example.avoid)}
+              ${renderDefinition(copy.labels.line, example.line, "line")}
+              ${renderDefinition(copy.labels.why, example.why)}
+            </div>
+          </details>
+        `;
+      })
+      .join("");
   }
 
   function renderRecovery() {
@@ -218,6 +249,16 @@
       <section class="mini-list mini-list--${type}">
         <h3>${escapeHtml(title)}</h3>
         ${renderList(items)}
+      </section>
+    `;
+  }
+
+  function renderDefinition(title, value, type) {
+    const typeClass = type ? ` definition--${type}` : "";
+    return `
+      <section class="definition${typeClass}">
+        <h3>${escapeHtml(title)}</h3>
+        <p>${escapeHtml(value)}</p>
       </section>
     `;
   }
