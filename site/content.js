@@ -46,7 +46,9 @@ window.MODEL_CONTENT = {
         when: "Когда использовать",
         why: "Почему работает",
         line: "Реплика",
-        category: "Категория"
+        category: "Категория",
+        action: "Действие",
+        nonverbal: "Невербалика"
       },
       risks: {
         low: "низкий риск",
@@ -256,7 +258,82 @@ window.MODEL_CONTENT = {
           why: "Пространство показывает, что рядом с тобой можно не продолжать. Это снижает давление сильнее любых слов."
         }
       ],
-      recovery: []
+      recovery: [
+        {
+          id: "forgot",
+          situation: "Забыл слова",
+          action: "Не спасай образ. Назови момент коротко и продолжай проще.",
+          line: "Я сейчас на секунду потерял мысль."
+        },
+        {
+          id: "pause",
+          situation: "Неловкая пауза",
+          action: "Пауза не ошибка. Улыбнись, вернись к последней теме или назови момент.",
+          line: "Я сейчас на секунду завис."
+        },
+        {
+          id: "joke-failed",
+          situation: "Шутка не зашла",
+          action: "Не объясняй её и не повторяй. Смести направление в тепло или простой вопрос.",
+          line: "Ладно, оставим эту шутку в прошлом."
+        },
+        {
+          id: "joke-hurt",
+          situation: "Шутка задела",
+          action: "Сразу тепло и шаг назад. Уровень остроты вниз.",
+          line: "Я шучу, на самом деле не хотел это задеть."
+        },
+        {
+          id: "dry",
+          situation: "Сухой ответ",
+          action: "Попробуй ещё один лёгкий цикл. Если снова сухо, спокойно заверши.",
+          line: "Понял. Не буду тебя отвлекать, хорошего вечера."
+        },
+        {
+          id: "mechanical",
+          situation: "Стал механичным",
+          action: "Вернись к её последним словам, тону и тому, что происходит между вами сейчас.",
+          line: "Подожди, вернусь к тому, что ты сказала..."
+        },
+        {
+          id: "impressing",
+          situation: "Начал впечатлять",
+          action: "Останови самопрезентацию. Верни внимание к контакту.",
+          line: "Ладно, это я уже начал продавать презентацию."
+        },
+        {
+          id: "simple-reaction",
+          situation: "Нет интересной реакции",
+          action: "Используй простую живую реакцию вместо искусственной оригинальности.",
+          line: "Серьёзно? И как тебе это?"
+        }
+      ],
+      nonverbal: [
+        {
+          id: "good-distance",
+          title: "Комфортная дистанция",
+          body: "Вы стоите не слишком близко, у неё есть пространство двигаться и не продолжать.",
+          diagram: "good"
+        },
+        {
+          id: "too-close",
+          title: "Слишком близко",
+          body: "Даже нормальная фраза может ощущаться давлением, если ты нависаешь.",
+          diagram: "close"
+        },
+        {
+          id: "blocking-exit",
+          title: "Не перекрывать выход",
+          body: "Она должна физически чувствовать, что может уйти без объяснений.",
+          diagram: "exit"
+        },
+        {
+          id: "step-back",
+          title: "Шаг назад",
+          body: "Если она закрывается, физически дай больше места или заверши разговор.",
+          diagram: "back"
+        }
+      ]
     },
     en: {
       appTitle: "First Conversation Model",
@@ -303,7 +380,9 @@ window.MODEL_CONTENT = {
         when: "When to use",
         why: "Why it works",
         line: "Line",
-        category: "Category"
+        category: "Category",
+        action: "Action",
+        nonverbal: "Nonverbal"
       },
       risks: {
         low: "low risk",
@@ -513,7 +592,82 @@ window.MODEL_CONTENT = {
           why: "Space shows that she can choose not to continue. That lowers pressure more than any line."
         }
       ],
-      recovery: []
+      recovery: [
+        {
+          id: "forgot",
+          situation: "You forgot your words",
+          action: "Do not save the image. Name the moment briefly and continue more simply.",
+          line: "I lost my train of thought for a second."
+        },
+        {
+          id: "pause",
+          situation: "Awkward pause",
+          action: "A pause is not a failure. Smile, return to the last topic, or name the moment.",
+          line: "I blanked for a second."
+        },
+        {
+          id: "joke-failed",
+          situation: "A joke did not land",
+          action: "Do not explain it or repeat it. Move toward warmth or a simple question.",
+          line: "Okay, leaving that joke in the past."
+        },
+        {
+          id: "joke-hurt",
+          situation: "A joke bothered her",
+          action: "Add warmth immediately and step back. Lower the intensity.",
+          line: "I'm joking, but I did not mean to hit that seriously."
+        },
+        {
+          id: "dry",
+          situation: "Dry answer",
+          action: "Try one more light cycle. If it stays closed, end calmly.",
+          line: "Got it. I won't keep you, have a good night."
+        },
+        {
+          id: "mechanical",
+          situation: "You became mechanical",
+          action: "Return to her last words, her tone, and what is happening between you right now.",
+          line: "Wait, going back to what you said..."
+        },
+        {
+          id: "impressing",
+          situation: "You started trying to impress",
+          action: "Stop the self-presentation. Bring attention back to contact.",
+          line: "Okay, now I sound like I am giving a pitch."
+        },
+        {
+          id: "simple-reaction",
+          situation: "No interesting reaction comes to mind",
+          action: "Use a simple real reaction instead of forced originality.",
+          line: "Seriously? What was that like?"
+        }
+      ],
+      nonverbal: [
+        {
+          id: "good-distance",
+          title: "Comfortable distance",
+          body: "You are not too close, and she has room to move or not continue.",
+          diagram: "good"
+        },
+        {
+          id: "too-close",
+          title: "Too close",
+          body: "Even a normal line can feel pressured if you hover over her.",
+          diagram: "close"
+        },
+        {
+          id: "blocking-exit",
+          title: "Do not block the exit",
+          body: "She should physically feel that she can leave without explaining.",
+          diagram: "exit"
+        },
+        {
+          id: "step-back",
+          title: "Step back",
+          body: "If she closes off, physically give more space or end the conversation.",
+          diagram: "back"
+        }
+      ]
     }
   }
 };

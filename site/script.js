@@ -220,7 +220,24 @@
 
   function renderRecovery() {
     const copy = currentCopy();
-    elements.recovery.innerHTML = renderEmptyState(copy.empty.recovery);
+    if (!copy.recovery.length) {
+      elements.recovery.innerHTML = renderEmptyState(copy.empty.recovery);
+      return;
+    }
+
+    elements.recovery.innerHTML = `
+      <div class="recovery-grid">
+        ${copy.recovery.map((item) => renderRecoveryCard(item, copy)).join("")}
+      </div>
+      <section class="nonverbal-panel">
+        <div class="nonverbal-panel__heading">
+          <h2>${escapeHtml(copy.labels.nonverbal)}</h2>
+        </div>
+        <div class="nonverbal-grid">
+          ${copy.nonverbal.map((item) => renderNonverbalCard(item)).join("")}
+        </div>
+      </section>
+    `;
   }
 
   function renderEmptyState(text) {
@@ -260,6 +277,31 @@
         <h3>${escapeHtml(title)}</h3>
         <p>${escapeHtml(value)}</p>
       </section>
+    `;
+  }
+
+  function renderRecoveryCard(item, copy) {
+    return `
+      <article class="recovery-card">
+        <h2>${escapeHtml(item.situation)}</h2>
+        ${renderDefinition(copy.labels.action, item.action)}
+        ${renderDefinition(copy.labels.line, item.line, "line")}
+      </article>
+    `;
+  }
+
+  function renderNonverbalCard(item) {
+    return `
+      <article class="nonverbal-card">
+        <div class="distance-diagram distance-diagram--${escapeHtml(item.diagram)}" aria-hidden="true">
+          <span class="person person--you"></span>
+          <span class="person person--her"></span>
+          <span class="exit-line"></span>
+          <span class="movement-line"></span>
+        </div>
+        <h3>${escapeHtml(item.title)}</h3>
+        <p>${escapeHtml(item.body)}</p>
+      </article>
     `;
   }
 

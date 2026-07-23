@@ -471,10 +471,8 @@ h1 {
 }
 
 .definition {
-  padding: 12px 14px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: #f9fbfb;
+  padding: 4px 0 4px 12px;
+  border-left: 3px solid var(--line);
 }
 
 .definition h3 {
@@ -490,10 +488,184 @@ h1 {
 }
 
 .definition--line {
-  border-color: rgba(23, 111, 99, 0.24);
-  background: rgba(23, 111, 99, 0.08);
+  border-color: var(--accent);
   color: var(--accent-strong);
   font-weight: 690;
+}
+
+.recovery-grid,
+.nonverbal-grid {
+  display: grid;
+  gap: 12px;
+}
+
+.recovery-card,
+.nonverbal-card {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.recovery-card {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+}
+
+.recovery-card h2 {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.2;
+}
+
+.nonverbal-panel {
+  display: grid;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.nonverbal-panel__heading h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.nonverbal-card {
+  display: grid;
+  gap: 10px;
+  padding: 14px;
+  box-shadow: none;
+}
+
+.nonverbal-card h3 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.nonverbal-card p {
+  margin: 0;
+  color: var(--muted);
+}
+
+.distance-diagram {
+  position: relative;
+  height: 92px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background:
+    linear-gradient(90deg, rgba(23, 111, 99, 0.08) 0 1px, transparent 1px 100%),
+    #f9fbfb;
+  background-size: 18px 18px;
+}
+
+.person {
+  position: absolute;
+  top: 50%;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  transform: translateY(-50%);
+}
+
+.person::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -27px;
+  width: 22px;
+  height: 32px;
+  border-radius: 999px 999px 6px 6px;
+  transform: translateX(-50%);
+}
+
+.person--you,
+.person--you::after {
+  background: var(--accent);
+}
+
+.person--her,
+.person--her::after {
+  background: #d89535;
+}
+
+.person--you {
+  left: 22%;
+}
+
+.person--her {
+  right: 22%;
+}
+
+.exit-line,
+.movement-line {
+  position: absolute;
+  pointer-events: none;
+}
+
+.exit-line {
+  right: 10px;
+  bottom: 10px;
+  width: 42px;
+  height: 2px;
+  background: var(--danger);
+}
+
+.exit-line::after {
+  content: "";
+  position: absolute;
+  right: -1px;
+  top: -4px;
+  width: 9px;
+  height: 9px;
+  border-top: 2px solid var(--danger);
+  border-right: 2px solid var(--danger);
+  transform: rotate(45deg);
+}
+
+.movement-line {
+  left: 31%;
+  top: 50%;
+  width: 38%;
+  height: 2px;
+  border-top: 2px dashed rgba(32, 35, 38, 0.24);
+}
+
+.distance-diagram--close .person--you {
+  left: 36%;
+}
+
+.distance-diagram--close .person--her {
+  right: 36%;
+}
+
+.distance-diagram--close .movement-line {
+  left: 43%;
+  width: 14%;
+  border-color: var(--danger);
+}
+
+.distance-diagram--exit .person--you {
+  left: 58%;
+}
+
+.distance-diagram--exit .person--her {
+  right: 12%;
+}
+
+.distance-diagram--exit .exit-line {
+  right: 2px;
+  width: 24px;
+}
+
+.distance-diagram--back .person--you {
+  left: 18%;
+}
+
+.distance-diagram--back .movement-line {
+  left: 24%;
+  width: 24%;
+  border-color: var(--accent);
 }
 
 .filter-row {
@@ -566,6 +738,11 @@ h1 {
   }
 
   .flow-stage__columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .recovery-grid,
+  .nonverbal-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
